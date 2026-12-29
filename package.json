@@ -1,0 +1,13 @@
+{
+  "name": "project-zero-startup-idea-scorecard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Startup Idea Scorecard prototype for Project Zero 2027. Local demo only.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
