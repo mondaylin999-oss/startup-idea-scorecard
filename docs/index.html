@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Startup Idea Scorecard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Project Zero 2027 · local demo</p>
+      <h1>Startup Idea Scorecard</h1>
+      <p class="lede">Score a 36-hour idea before you build it. Ranking uses the seeded weights. No funding is implied.</p>
+    </header>
+    <main>
+      <section class="panel">
+        <h2>Add an idea</h2>
+        <form id="add-form">
+          <input name="name" placeholder="Idea name" required />
+          <input name="audience" placeholder="Who feels the pain?" />
+          <input name="pitch" placeholder="One-sentence pitch" required />
+          <button type="submit">Add idea</button>
+        </form>
+      </section>
+      <section class="layout">
+        <aside class="panel" id="rank-panel"></aside>
+        <section class="panel" id="detail-panel"></section>
+      </section>
+    </main>
+    <footer>
+      <button type="button" id="reset-btn">Reset demo data</button>
+      <span>Seeded ideas load automatically. Scores stay on this machine.</span>
+    </footer>
+    <script src="./static-api.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
