@@ -1,0 +1,40 @@
+{
+  "criteria": [
+    { "id": "problem", "label": "Problem clarity", "weight": 0.20, "hint": "Can a stranger repeat the problem in one sentence?" },
+    { "id": "user", "label": "Reachable user", "weight": 0.15, "hint": "Can you name who feels this pain this month?" },
+    { "id": "feasible", "label": "36-hour feasibility", "weight": 0.20, "hint": "Can a solo builder demo the main path in 36 hours?" },
+    { "id": "unique", "label": "Differentiation", "weight": 0.15, "hint": "Is there a sharper angle than a generic notes app?" },
+    { "id": "demo", "label": "Demo strength", "weight": 0.15, "hint": "Will a judge see the value in two minutes?" },
+    { "id": "startup", "label": "Could become a startup", "weight": 0.15, "hint": "Is there a path beyond the hackathon weekend?" }
+  ],
+  "ideas": [
+    {
+      "id": "idea-1",
+      "name": "Campus Refill Map",
+      "pitch": "Show working water refill points on a campus and flag broken taps.",
+      "audience": "Students walking between lectures",
+      "scores": { "problem": 5, "user": 5, "feasible": 5, "unique": 3, "demo": 4, "startup": 3 }
+    },
+    {
+      "id": "idea-2",
+      "name": "Clinic Follow-up Tracker",
+      "pitch": "Give a small clinic a same-day list of patients who still need a callback.",
+      "audience": "Front-desk staff at a neighbourhood clinic",
+      "scores": { "problem": 4, "user": 4, "feasible": 4, "unique": 3, "demo": 4, "startup": 4 }
+    },
+    {
+      "id": "idea-3",
+      "name": "Weekend Logo Spinner",
+      "pitch": "Generate random startup logos from two adjectives.",
+      "audience": "Hackathon teams with no designer",
+      "scores": { "problem": 2, "user": 3, "feasible": 5, "unique": 2, "demo": 3, "startup": 1 }
+    },
+    {
+      "id": "idea-4",
+      "name": "Night-shift Meal Swap",
+      "pitch": "Match leftover canteen trays with night-shift workers before closing.",
+      "audience": "Hospital and warehouse night staff",
+      "scores": { "problem": 4, "user": 3, "feasible": 3, "unique": 4, "demo": 3, "startup": 4 }
+    }
+  ]
+}
