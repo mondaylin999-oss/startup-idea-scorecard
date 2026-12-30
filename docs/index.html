@@ -3,34 +3,67 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c1915" />
     <title>Startup Idea Scorecard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header>
-      <p class="eyebrow">Project Zero 2027 · local demo</p>
-      <h1>Startup Idea Scorecard</h1>
-      <p class="lede">Score a 36-hour idea before you build it. Ranking uses the seeded weights. No funding is implied.</p>
-    </header>
-    <main>
-      <section class="panel">
-        <h2>Add an idea</h2>
-        <form id="add-form">
-          <input name="name" placeholder="Idea name" required />
-          <input name="audience" placeholder="Who feels the pain?" />
-          <input name="pitch" placeholder="One-sentence pitch" required />
-          <button type="submit">Add idea</button>
-        </form>
-      </section>
-      <section class="layout">
-        <aside class="panel" id="rank-panel"></aside>
-        <section class="panel" id="detail-panel"></section>
-      </section>
-    </main>
-    <footer>
-      <button type="button" id="reset-btn">Reset demo data</button>
-      <span>Seeded ideas load automatically. Scores stay on this machine.</span>
-    </footer>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="header-copy">
+            <p class="eyebrow">Project Zero 2027 · local demo</p>
+            <h1>Startup Idea Scorecard</h1>
+            <p class="lede">Score a 36-hour idea before you build it. Ranking uses the seeded weights. No funding is implied.</p>
+          </div>
+          <ul class="header-meta" aria-label="Demo notes">
+            <li>Six weighted criteria</li>
+            <li>Scores stay in this browser</li>
+            <li>Practice ranking only</li>
+          </ul>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel add-panel">
+          <div class="panel-head">
+            <h2>Add an idea</h2>
+            <p class="muted">Name the idea, the person who feels it, and a one-sentence pitch.</p>
+          </div>
+          <form id="add-form">
+            <label class="field">
+              <span>Idea name</span>
+              <input name="name" placeholder="Idea name" required autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Who feels the pain?</span>
+              <input name="audience" placeholder="Who feels the pain?" autocomplete="off" />
+            </label>
+            <label class="field field-pitch">
+              <span>One-sentence pitch</span>
+              <input name="pitch" placeholder="One sentence about the idea" required autocomplete="off" />
+            </label>
+            <button type="submit" class="btn-primary">Add idea</button>
+          </form>
+        </section>
+
+        <section class="layout">
+          <aside class="panel rank-panel" id="rank-panel"></aside>
+          <section class="panel detail-panel" id="detail-panel"></section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <button type="button" id="reset-btn" class="btn-secondary">Reset demo data</button>
+        <span>Seeded ideas load automatically. Scores stay on this machine.</span>
+      </footer>
+    </div>
     <script src="./static-api.js"></script>
     <script src="./app.js"></script>
   </body>

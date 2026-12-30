@@ -1,5 +1,13 @@
 const view = { data: null, selectedId: null };
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function totalFor(idea, criteria) {
   const weighted = criteria.reduce((sum, criterion) => {
     return sum + (Number(idea.scores[criterion.id]) || 0) * criterion.weight;
@@ -23,18 +31,28 @@ async function api(path, options) {
 function renderRank() {
   const rows = ranked(view.data);
   if (!view.selectedId && rows[0]) view.selectedId = rows[0].idea.id;
+  const list = rows.map((row, index) => {
+    const active = row.idea.id === view.selectedId ? ' active' : '';
+    return (
+      '<button type="button" class="idea-btn' + active + '" data-id="' + escapeHtml(row.idea.id) + '">' +
+        '<span class="rank-num">' + (index + 1) + '</span>' +
+        '<span class="rank-copy">' +
+          '<strong>' + escapeHtml(row.idea.name) + '</strong>' +
+          '<span class="score-bar" aria-hidden="true"><span style="width:' + row.total + '%"></span></span>' +
+        '</span>' +
+        '<span class="rank-score">' + row.total + '</span>' +
+      '</button>'
+    );
+  }).join('');
   document.getElementById('rank-panel').innerHTML =
-    '<h2>Ranked ideas</h2>' +
-    rows.map((row, index) => {
-      const active = row.idea.id === view.selectedId ? ' active' : '';
-      return '<button class="idea-btn' + active + '" data-id="' + row.idea.id + '"><strong>' + (index + 1) + '. ' + row.idea.name + '</strong><div class="muted">' + row.total + ' / 100</div></button>';
-    }).join('');
+    '<div class="panel-head"><h2>Ranked ideas</h2><p class="muted">' + rows.length + ' on the board</p></div>' +
+    (rows.length ? '<div class="rank-list">' + list + '</div>' : '<p class="empty-state">No ideas yet. Add one above.</p>');
 }
 
 function renderDetail() {
   const idea = view.data.ideas.find((entry) => entry.id === view.selectedId);
   if (!idea) {
-    document.getElementById('detail-panel').innerHTML = '<p>Add an idea to begin.</p>';
+    document.getElementById('detail-panel').innerHTML = '<p class="empty-state">Add an idea to begin.</p>';
     return;
   }
   const total = totalFor(idea, view.data.criteria);
@@ -42,17 +60,30 @@ function renderDetail() {
     const current = idea.scores[criterion.id];
     const pips = [1, 2, 3, 4, 5].map((score) => {
       const on = score === current ? ' on' : '';
-      return '<button type="button" class="' + on + '" data-criterion="' + criterion.id + '" data-score="' + score + '">' + score + '</button>';
+      return '<button type="button" class="' + on + '" data-criterion="' + escapeHtml(criterion.id) + '" data-score="' + score + '" aria-pressed="' + (score === current ? 'true' : 'false') + '">' + score + '</button>';
     }).join('');
-    return '<div class="score-row"><header><strong>' + criterion.label + '</strong><span>' + Math.round(criterion.weight * 100) + '%</span></header><div class="hint">' + criterion.hint + '</div><div class="pips">' + pips + '</div></div>';
+    return (
+      '<div class="score-row">' +
+        '<header><strong>' + escapeHtml(criterion.label) + '</strong><span class="weight-pill">' + Math.round(criterion.weight * 100) + '%</span></header>' +
+        '<p class="hint">' + escapeHtml(criterion.hint) + '</p>' +
+        '<div class="pips" role="group" aria-label="' + escapeHtml(criterion.label) + ' score">' + pips + '</div>' +
+      '</div>'
+    );
   }).join('');
   document.getElementById('detail-panel').innerHTML =
-    '<p class="eyebrow">Selected idea</p>' +
-    '<h2>' + idea.name + '</h2>' +
-    '<p>' + idea.pitch + '</p>' +
-    '<p class="muted">Audience: ' + idea.audience + '</p>' +
-    '<div class="total">' + total + ' / 100</div>' +
-    rows;
+    '<div class="detail-hero">' +
+      '<div>' +
+        '<p class="eyebrow">Selected idea</p>' +
+        '<h2>' + escapeHtml(idea.name) + '</h2>' +
+        '<p class="pitch">' + escapeHtml(idea.pitch) + '</p>' +
+        '<p class="audience-chip">Audience: ' + escapeHtml(idea.audience) + '</p>' +
+      '</div>' +
+      '<div class="score-badge">' +
+        '<span class="total-label">Weighted total</span>' +
+        '<div class="total"><span class="total-value">' + total + '</span><span class="total-max">/ 100</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="criteria-list">' + rows + '</div>';
 }
 
 function render() {
